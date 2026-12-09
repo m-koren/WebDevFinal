@@ -20,8 +20,8 @@ module.exports.routes = {
   ***************************************************************************/
 
   '/': { view: 'pages/homepage' },
-
-
+  'GET /blog': { view: 'pages/blog' },
+  'GET /syllabus': { view: 'pages/syllabus' },
   /***************************************************************************
   *                                                                          *
   * More custom routes here...                                               *
