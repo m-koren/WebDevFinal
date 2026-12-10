@@ -21,7 +21,9 @@ module.exports.routes = {
 
   '/': { view: 'pages/homepage' },
   '/blog': { view: 'pages/blog' },
-  'GET /syllabus': { view: 'pages/syllabus' },
+  '/syllabus': { view: 'pages/syllabus' },
+  '/new-post': {view: 'pages/new-post'},
+  '/edit-posts': {view: 'pages/edit-posts'}
 
   /***************************************************************************
   *                                                                          *
