@@ -1,59 +1,70 @@
 <!DOCTYPE html>
 <html>
-  <head>
-    <title>ECCS 2441 - Web Development</title>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+<head>
+  <title>ECCS 2441 - Web Development</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <style>
-      body {
-        margin: 0;
-        font-family: Arial, sans-serif;
-      }
-      nav {
-        background-color: #f8f8f8;
-        border-bottom: 1px solid #ddd;
-      }
-      ul {
-        display: flex;
-        list-style: none;
-        margin: 0px;
-        padding: 0px;
-      }
-      li:not(:last-child) {
-        margin-left: 6px;
-        margin-right: 12px;
-        padding-right: 12px;
-        border-right: 1.5px solid #938e8e;
-      }
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
 
-      li a {
-        display: block;
-        padding: 20px;
-        color: rgb(0, 0, 0);
-        text-decoration: none;
-        cursor: pointer;
-      }
-      li a:hover {
-        color: rgb(255, 102, 0);
-      }
-      main {
-        padding: 20px;
-      }
-    </style>
-  </head>
+    nav {
+      background-color: #f8f8f8;
+      border-bottom: 1px solid #ddd;
+    }
 
-  <body>
-    <nav>
-      <ul>
-        <li><a href="/">Home</a></li>
-        <li><a href="/syllabus">Syllabus</a></li>
-        <li><a href="/blog">Blog</a></li>
-      </ul>
-    </nav>
+    nav ul {
+      display: flex;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      width: 100%;
+    }
 
-    <main>
-      <%- body %>
-    </main>
-  </body>
+    nav li {
+      flex: 1;
+      text-align: center;
+    }
+
+    nav li:not(:last-child) {
+      border-right: 1.5px solid #938e8e;
+    }
+
+    nav li a {
+      display: block;
+      padding: 20px;
+      color: rgb(0, 0, 0);
+      text-decoration: none;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    nav li a:hover {
+      background-color: #f0f0f0;
+      color: rgb(255, 102, 0);
+    }
+
+    main {
+      padding: 20px;
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/syllabus">Syllabus</a></li>
+      <li><a href="/blog">Blog</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <%- body %>
+  </main>
+</body>
 </html>
