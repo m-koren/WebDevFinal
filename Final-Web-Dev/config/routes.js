@@ -8,5 +8,6 @@ module.exports.routes = {
   'GET /edit-posts': 'BlogController.editPosts',
   'GET /edit-post/:id': 'BlogController.editPost',
   'POST /edit-post/:id': 'BlogController.updatePost',
-  'POST /delete-post/:id': 'BlogController.deletePost'
+  'POST /delete-post/:id': 'BlogController.deletePost',
+  'GET /blog/:id': 'BlogController.viewPost'
 };
