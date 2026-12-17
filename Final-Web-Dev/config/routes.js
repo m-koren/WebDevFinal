@@ -1,40 +1,12 @@
-/**
- * Route Mappings
- * (sails.config.routes)
- *
- * Your routes tell Sails what to do each time it receives a request.
- *
- * For more information on configuring custom routes, check out:
- * https://sailsjs.com/anatomy/config/routes-js
- */
-
 module.exports.routes = {
-
-  /***************************************************************************
-  *                                                                          *
-  * Make the view located at `views/homepage.ejs` your home page.            *
-  *                                                                          *
-  * (Alternatively, remove this and add an `index.html` file in your         *
-  * `assets` directory)                                                      *
-  *                                                                          *
-  ***************************************************************************/
-
   '/': { view: 'pages/homepage' },
-  '/blog': { view: 'pages/blog' },
   '/syllabus': { view: 'pages/syllabus' },
-  '/new-post': {view: 'pages/new-post'},
-  '/edit-posts': {view: 'pages/edit-posts'}
-
-  /***************************************************************************
-  *                                                                          *
-  * More custom routes here...                                               *
-  * (See https://sailsjs.com/config/routes for examples.)                    *
-  *                                                                          *
-  * If a request to a URL doesn't match any of the routes in this file, it   *
-  * is matched against "shadow routes" (e.g. blueprint routes).  If it does  *
-  * not match any of those, it is matched against static assets.             *
-  *                                                                          *
-  ***************************************************************************/
-
-
+  'GET /blog': 'BlogController.index',
+  'GET /blog/:id': 'BlogController.viewPost',
+  'GET /new-post': 'BlogController.newPost',
+  'POST /new-post': 'BlogController.createPost',
+  'GET /edit-posts': 'BlogController.editPosts',
+  'GET /edit-post/:id': 'BlogController.editPost',
+  'POST /edit-post/:id': 'BlogController.updatePost',
+  'POST /delete-post/:id': 'BlogController.deletePost'
 };
