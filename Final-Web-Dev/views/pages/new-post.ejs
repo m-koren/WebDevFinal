@@ -1,13 +1,88 @@
-<h1>Create New Post</h1>
+<style>
+  .post-container {
+    max-width: 850px;
+    margin: 50px auto;
+    padding: 25px;
+  }
 
-<form>
-  <p>Title</p>
-  <input type="text">
+  .post-container h1 {
+    color: #ff6600;
+    font-size: 2.8rem;
+  }
 
-  <p>Content</p>
-  <textarea rows="10"></textarea>
+  .post-container p {
+    color: #222;
+  }
 
-  <br><br>
+  .post-container label {
+    display: block;
+    margin-top: 20px;
+    font-weight: bold;
+  }
 
-  <button>Create Post</button>
-</form>
+  .post-container input,
+  .post-container textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    margin-top: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font: inherit;
+  }
+
+  .post-container textarea {
+    min-height: 120px;
+  }
+
+  .post-container .content {
+    min-height: 250px;
+  }
+
+  .post-container button {
+    background: #ff6600;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 12px 25px;
+    margin-top: 20px;
+    cursor: pointer;
+  }
+</style>
+
+<section class="post-container">
+
+  <h1>Create New Post</h1>
+
+  <p>Add a new study guide, tutorial, or course announcement.</p>
+
+  <form action="/new-post" method="POST">
+
+    <% if (typeof _csrf !== 'undefined') { %>
+      <input type="hidden" name="_csrf" value="<%= _csrf %>">
+    <% } %>
+
+    <label for="title">Title</label>
+    <input type="text" id="title" name="title" required>
+
+    <label for="author">Author</label>
+    <input type="text" id="author" name="author"
+           value="Admin" required>
+
+    <label for="date">Date</label>
+    <input type="date" id="date" name="date"
+           value="<%= today %>" required>
+
+    <label for="description">Description</label>
+    <textarea id="description" name="description"
+              required></textarea>
+
+    <label for="content">Content</label>
+    <textarea id="content" name="content"
+              class="content" required></textarea>
+
+    <button type="submit">Publish Post</button>
+
+  </form>
+
+</section>
