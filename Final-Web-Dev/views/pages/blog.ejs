@@ -1,49 +1,67 @@
 <style>
-    .post-card {
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  padding: 20px;
-  margin-bottom: 20px;
-  background-color: white;
-}
+  .blog-container {
+    max-width: 950px;
+    margin: 50px auto;
+    padding: 20px;
+  }
 
-.post-card h2 {
-  margin-top: 0;
-}
+  .blog-container h1 {
+    color: #ff6600;
+    font-size: 3rem;
+  }
 
-.post-card a {
-  color: rgb(255, 102, 0);
-  text-decoration: none;
-}
+  .blog-post {
+    background: white;
+    padding: 25px;
+    margin-top: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+  }
 
-.post-card a:hover {
-  text-decoration: underline;
-}
+  .blog-post h2 {
+    color: #ff6600;
+  }
+
+  .blog-post p {
+    color: #222;
+    line-height: 1.7;
+  }
+
+  .blog-post a {
+    color: #ff6600;
+    font-weight: bold;
+    text-decoration: none;
+  }
 </style>
 
-<h1>Course Blog</h1>
-
-<div class="post-card">
-  <h2>Introduction to HTML</h2>
-  <p><strong>Author:</strong> Mason K</p>
-  <p><strong>Date:</strong> December 10, 2026</p>
+<section class="blog-container">
+  <h1>Web Development Blog</h1>
 
   <p>
-    Learn the basics of HTML, including tags,
-    headings, and paragraphs.
+    Explore tutorials, study guides, class updates,
+    and helpful web development resources.
   </p>
+  <% if (posts.length === 0) { %>
+    <p>No posts available yet.</p>
+  <% } else { %>
 
-  <a href="/blog/1">Read More</a>
-</div>
+    <% posts.forEach(function(post) { %>
+      <article class="blog-post">
 
-<div class="post-card">
-  <h2>CSS Basics</h2>
-  <p><strong>Author:</strong> Mason K</p>
-  <p><strong>Date:</strong> December 8, 2026</p>
+        <h2><%= post.title %></h2>
 
-  <p>
-    CSS controls the appearance of web pages.
-  </p>
+        <p>
+          <strong>Author:</strong> <%= post.author %>
+          <br>
+          <strong>Date:</strong> <%= post.date %>
+        </p>
 
-  <a href="/blog/2">Read More</a>
-</div>
+        <p><%= post.description %></p>
+
+        <a href="/blog/<%= post.id %>">
+          Read More →
+        </a>
+      </article>
+    <% }); %>
+  <% } %>
+</section>
