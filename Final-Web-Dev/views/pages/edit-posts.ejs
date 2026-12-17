@@ -1,15 +1,96 @@
-<h1>Manage Posts</h1>
+<style>
+  .manage-container {
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 25px;
+  }
 
-<ul>
-  <li>
-    Introduction to HTML
-    <button>Edit</button>
-    <button>Delete</button>
-  </li>
+  .manage-container h1, .manage-container h2 {
+    color: #ff6600;
+  }
 
-  <li>
-    CSS Basics
-    <button>Edit</button>
-    <button>Delete</button>
-  </li>
-</ul>
+  .manage-post {
+    background: white;
+    padding: 25px;
+    margin: 20px 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+  }
+
+  .post-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+  }
+
+  .post-buttons a, .post-buttons button {
+    display: inline-block;
+    background: #ff6600;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .post-buttons .delete-btn {
+    background: #b22222;
+  }
+</style>
+
+<section class="manage-container">
+
+  <h1>Manage Blog Posts</h1>
+  <p>Edit, view, or delete existing posts.</p>
+
+  <a href="/new-post">+ Create New Post</a>
+
+  <% if (posts.length === 0) { %>
+
+    <p>No posts have been created yet.</p>
+
+  <% } else { %>
+
+    <% posts.forEach(function(post) { %>
+
+      <div class="manage-post">
+
+        <h2><%= post.title %></h2>
+
+        <p>
+          <strong>Author:</strong> <%= post.author %><br>
+          <strong>Date:</strong> <%= post.date %>
+        </p>
+
+        <p><%= post.description %></p>
+
+        <div class="post-buttons">
+
+          <a href="/blog/<%= post.id %>">View</a>
+
+          <a href="/edit-post/<%= post.id %>">Edit</a>
+
+          <form action="/delete-post/<%= post.id %>"
+                method="POST"
+                onsubmit="return confirm('Delete this post?');">
+
+            <% if (typeof _csrf !== 'undefined') { %>
+              <input type="hidden" name="_csrf" value="<%= _csrf %>">
+            <% } %>
+
+            <button type="submit" class="delete-btn">
+              Delete
+            </button>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    <% }); %>
+
+  <% } %>
+
+</section>
